@@ -1,0 +1,12 @@
+{
+  "/poc/business/menu/v1/*": {
+    "target": "http://localhost:8010",
+    "secure": false,
+    "logLevel": "debug"
+  },
+  "/poc/bff/order-hub/v1/*": {
+    "target": "http://localhost:8010",
+    "secure": false,
+    "logLevel": "debug"
+  }
+}

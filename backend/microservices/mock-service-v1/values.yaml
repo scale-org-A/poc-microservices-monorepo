@@ -1,0 +1,45 @@
+name: mock-service-v1
+
+container:
+  image:
+    repository: miguelarmasabt/mock-service
+    tag: "v1.0.1"
+  port: 8021
+  variables:
+    config-map:
+      MOCK_PORT: "8021"
+      JAVA_OPTS: "-Xms256M -Xmx256M"
+  compose:
+    host-port: 8021
+    volumes: none
+    dependencies: none
+
+k8s:
+  helm-template: HEALTHY
+  namespace: restaurant
+  image-pull-policy: IfNotPresent
+  service:
+    node-port: 30021
+  deployment:
+    replicas: 1
+    container-resources:
+      requests:
+        memory: "256Mi"
+        cpu: "500m"
+      limits:
+        memory: "512Mi"
+        cpu: "1"
+  hpa:
+    enabled: false
+  liveness-probe:
+    path: /actuator/health/liveness
+    port: 8020
+    initial-delay-seconds: 60
+    period-seconds: 30
+    timeout-seconds: 5
+    failure-threshold: 3
+  readiness-probe:
+    path: /actuator/health/readiness
+    port: 8020
+    initial-delay-seconds: 60
+    period-seconds: 30

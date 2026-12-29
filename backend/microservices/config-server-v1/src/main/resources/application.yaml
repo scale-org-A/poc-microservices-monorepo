@@ -1,0 +1,20 @@
+server:
+  port: ${SERVER_PORT:8888}
+
+spring:
+  application:
+    name: config-server-v1
+
+  profiles:
+    active: native #file system
+#    active: git
+
+  #retrieve properties from git repo
+  cloud:
+    config:
+      server:
+        git:
+          uri: https://github.com/miguel-armas-abt/microservices-monorepo.git
+          default-label: config-server
+          basedir: ./src/main/resources/git-config
+          clone-on-start: true
